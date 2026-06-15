@@ -1,13 +1,7 @@
 # FreshCart — Smart Grocery Delivery Platform
 
 > Built for Amazon Hackathon 2026 | 10-30 min delivery | AI-powered shopping
-
-## Live Demo
-
-- **Frontend**: [amzon-final-project.vercel.app](https://amzon-final-project.vercel.app)
-- **Backend API**: [whh6e7mwda.execute-api.ap-south-1.amazonaws.com](https://whh6e7mwda.execute-api.ap-south-1.amazonaws.com/debug)
-
----
+--
 
 ## Problem Statement
 
