@@ -1,116 +1,224 @@
-# FreshCart — 10-min Grocery Delivery (Amazon Hackathon 2026)
+# FreshCart — Smart Grocery Delivery Platform
 
-A smart grocery delivery app with AI-powered features, social commerce, and accessibility.
+> Built for Amazon Hackathon 2026 | 10-30 min delivery | AI-powered shopping
 
-## Quick Start
+## Live Demo
 
-```bash
-# Install frontend dependencies
-npm install
+- **Frontend**: [amzon-final-project.vercel.app](https://amzon-final-project.vercel.app)
+- **Backend API**: [whh6e7mwda.execute-api.ap-south-1.amazonaws.com](https://whh6e7mwda.execute-api.ap-south-1.amazonaws.com/debug)
 
-# Run the frontend
-npm run dev
+---
 
-# In a separate terminal — run the backend
-cd server
-npm install
-npm start
-```
+## Problem Statement
 
-- Frontend: http://localhost:5173
-- Backend: http://localhost:3001
+Online grocery shopping lacks personalization, accessibility for elderly users, and social trust signals. FreshCart solves this with AI-powered smart features that make grocery shopping faster, smarter, and more inclusive.
 
-## Features
+---
 
-### Core Shopping
-- 35 grocery products (Indian brands, ₹ pricing)
-- Category filters, live search with instant results
-- Add to cart with +/- quantity controls
-- Today's Deals with % discount badges and quick-add buttons
-- Product detail page with full info
-- 1-page checkout that records orders
-- Order history per user
-- Location detection (shows real city in navbar)
+## Key Features
 
-### Smart Cart (⚡)
-- Type an occasion: "movie night", "breakfast", "dinner", "party", etc.
-- Snack mode: Choose Healthy / Junk / Mix
-- Set number of people, budget, urgency
-- Auto-generates a cart with items and quantities
+### 1. Smart Cart — Occasion-Based Auto-Fill
+Users describe what they're planning (movie night, breakfast, dinner party) and the system auto-generates a cart with relevant items, adjusted for number of people, budget, and urgency. Supports healthy/junk/mix modes for snack occasions.
 
-### Elder Mode (`/elder`) — WhatsApp-style Voice Ordering
-- Simple screen with 🎤 Voice and 📷 Photo buttons
-- Real speech-to-text (Hindi/English) via Web Speech API
-- AI understanding via Groq LLaMA 3.1 (translates Hindi → extracts intent → matches product)
-- Processing pipeline animation (transcribe → understand → match → done)
-- Auto-adds matched item to delegate's cart
-- Cart items show "📌 Mom asked for this" with ✓ Confirm / ✗ Remove buttons
-- Notification banner on main app when elder adds an item
-- Cart syncs across browser tabs via localStorage
+### 2. Elder Mode — Voice-Powered WhatsApp-Style Ordering
+A simplified interface for elderly family members to order groceries via voice. Uses Web Speech API for Hindi/English speech recognition + Groq LLaMA 3.1 AI for natural language understanding. Items are auto-added to the family delegate's cart with a "Mom asked for this" tag and confirm/reject buttons.
 
-### Social Commerce — Friends System
-- Login with phone number
-- Add friends by phone number
-- When a friend orders a product 3+ times → you see ❤️ on that product
+### 3. Cross-Platform Intelligence (Amazon Now + All Categories)
+When a user buys electronics on the "All Categories" page (e.g., HP Laptop), then searches on Amazon Now, the AI suggests compatible quick-delivery accessories (USB cables, laptop stands). Powered by Groq AI with dynamic, non-hardcoded suggestions.
+
+### 4. Social Commerce — Friends System
+- Add friends by email (Google Auth)
+- When a friend orders a product 3+ times, you see a heart badge on that product
+- Leave comments/reviews visible only to friends
 - "Popular with Friends" section on homepage
-- Leave comments on products visible to friends
-- Order history per user
 
-### Allergy & Dietary Preferences
-- Set allergies: gluten, lactose, nuts, egg, soy, shellfish, peanuts (+ custom)
-- Set dietary prefs: vegetarian, vegan, jain
-- ⚠️ Warning popup when adding a product that conflicts with your preferences
-- "Add Anyway" or "Don't Add" options
+### 5. Allergy & Dietary Preferences
+- Set allergies: gluten, lactose, nuts, egg, soy, shellfish, peanuts + custom
+- Set dietary preferences: vegetarian, vegan, jain
+- Warning popup when adding conflicting products with "Add Anyway" / "Don't Add" options
 
-### Cross-Platform Intelligence (Amazon Now ↔ All Categories)
-- Dropdown in search bar: "Amazon Now" vs "All Categories"
-- All Categories page with electronics, laptops, appliances
-- After buying a laptop → come back to Amazon Now → AI suggests compatible cables, stands, mouse
-- Proactive banner on homepage: "Recently bought HP Laptop — here are quick-delivery accessories"
-- Powered by Groq AI — dynamic suggestions, no hardcoded mappings
-
-### Split Cart (👥)
-- Toggle "Split Cart" on the cart page
+### 6. Split Cart
+- Toggle split mode on the cart page
 - Add roommates/family members by name
-- Assign each item to a person or mark as "Shared"
-- Live per-person cost breakdown
-- At checkout: shows who owes how much
+- Assign each item to a person or mark as "Shared" (split equally)
+- Live per-person cost breakdown at checkout and in order history
 
-### Discount Progress Bar
-- Visual progress bar in cart showing milestones:
+### 7. Discount Progress Bar
+- Visual progress indicator showing milestones:
   - ₹199 → Free delivery unlocked
   - ₹499 → 10% bulk discount unlocked
-- Encourages households to consolidate into one order
-- Actual discounts applied to total
+- Encourages households to consolidate orders
 
-### Frequently Bought Together (💡)
-- When you add butter → suggests bread
-- Toast notification with "Add" buttons
+### 8. Frequently Bought Together
+- Product pairing suggestions (add butter → suggests bread)
+- Toast notification with quick-add buttons
 
-## Environment Variables
+### 9. Google Authentication
+- One-click Google Sign In directly in navbar
+- No separate login page — seamless UX
+- User name and picture auto-populated
+
+### 10. Location-Based Delivery
+- Browser geolocation on login
+- Reverse geocoding via OpenStreetMap Nominatim
+- Shows real city name in navbar
+
+---
+
+## Tech Stack
+
+| Layer | Technology | Purpose |
+|-------|-----------|---------|
+| Frontend | React 18 + Vite 5 | Fast SPA with HMR |
+| Styling | Tailwind CSS | Utility-first responsive design |
+| Routing | React Router v6 | Client-side navigation |
+| State | React Context + localStorage | Cart persistence, cross-tab sync |
+| Auth | Google OAuth 2.0 (@react-oauth/google) | Secure authentication |
+| AI | Groq (LLaMA 3.1 8B Instant) | Elder mode NLU, cross-platform suggestions |
+| Speech | Web Speech API | Browser-native Hindi/English STT |
+| Location | Geolocation API + Nominatim | Real-time city detection |
+| Backend | Express.js on AWS Lambda | Serverless API |
+| Database | DynamoDB (production) / JSON file (dev) | Users, orders, friendships, comments |
+| IaC | AWS SAM (template.yaml) | One-command infrastructure deployment |
+| Hosting | Vercel (frontend) + AWS (backend) | Global CDN + serverless |
+
+---
+
+## Architecture
+
+```
+User Browser
+    ↓
+Vercel CDN (React SPA)
+    ↓ API calls
+AWS API Gateway
+    ↓
+AWS Lambda (Express.js)
+    ↓
+DynamoDB (users, orders, friendships, comments)
+    ↓
+Groq AI API (NLU, cross-platform suggestions)
+```
+
+---
+
+## Project Structure
+
+```
+├── src/
+│   ├── components/
+│   │   ├── Navbar.jsx              # Search, categories dropdown, auth
+│   │   ├── ProductCard.jsx         # Product grid cards with friend recs
+│   │   ├── SmartCart.jsx           # Occasion-based cart builder
+│   │   ├── AllergyWarning.jsx     # Dietary conflict popup
+│   │   ├── CrossSuggestBanner.jsx # AI cross-platform suggestions
+│   │   ├── ElderNotification.jsx  # "Mom added item" banner
+│   │   ├── SuggestionToast.jsx    # Frequently bought together
+│   │   └── StarRating.jsx         # Rating display
+│   ├── context/
+│   │   ├── AuthContext.jsx        # Google Auth + location + preferences
+│   │   └── CartContext.jsx        # Cart state, split, allergy checks
+│   ├── pages/
+│   │   ├── Home.jsx               # Main store with deals, friends, products
+│   │   ├── ProductDetail.jsx      # Product page with friend comments
+│   │   ├── Cart.jsx               # Cart with split, discount bar
+│   │   ├── Checkout.jsx           # Address, payment, order placement
+│   │   ├── Orders.jsx             # Order history with prices, splits
+│   │   ├── Friends.jsx            # Add/manage friends by email
+│   │   ├── Preferences.jsx        # Allergy & dietary settings
+│   │   ├── Elder.jsx              # WhatsApp-style voice ordering
+│   │   ├── AllCategories.jsx      # Electronics/appliances store
+│   │   ├── AllCategoryDetail.jsx  # Electronics product + checkout
+│   │   └── Login.jsx              # Google Auth component
+│   ├── data/
+│   │   ├── products.json          # 36 grocery products with nutrition
+│   │   ├── allCategoryProducts.json # Electronics catalog
+│   │   └── elderProducts.json     # Elder mode product mappings
+│   └── utils/
+│       └── smartCart.js           # Smart cart recommendation engine
+├── server/
+│   ├── index.js                   # Express API (Lambda-compatible)
+│   ├── lambda.js                  # AWS Lambda handler
+│   ├── db-dynamo.js              # DynamoDB adapter
+│   ├── template.yaml            # SAM CloudFormation template
+│   └── package.json
+├── vercel.json                   # Vercel deployment config
+└── tailwind.config.js
+```
+
+---
+
+## Local Development
+
+```bash
+# Frontend
+npm install
+npm run dev                    # → http://localhost:5173
+
+# Backend (separate terminal)
+cd server
+npm install
+node index.js                  # → http://localhost:3001
+```
 
 Create `server/.env`:
 ```
-GROQ_API_KEY=your_groq_api_key_here
+GROQ_API_KEY=your_groq_key_here
 ```
 
-Get a Groq key from: https://console.groq.com
+---
 
-## Tech Stack
-- **Frontend**: React 18, Vite 5, Tailwind CSS, React Router
-- **Backend**: Express.js, Groq AI (LLaMA 3.1)
-- **Database**: JSON file (server/db.json)
-- **State**: React Context + localStorage (cross-tab sync)
-- **Speech**: Web Speech API (browser native)
-- **Location**: Geolocation API + OpenStreetMap Nominatim
+## Deployment
 
-## Demo Routes
-- `/` — Homepage with products, deals, friend favorites, cross-platform suggestions
-- `/product/:id` — Product detail with friend comments
-- `/cart` — Shopping cart with split cart, discount progress bar, elder confirmations
-- `/checkout` — 1-page checkout with split summary
-- `/orders` — Order history
-- `/friends` — Add/manage friends
-- `/preferences` — Allergy & dietary settings
-- `/all-categories` — Electronics/appliances (cross-platform demo)
-- `/elder` — Elder mode (WhatsApp-style voice ordering)
+### Frontend → Vercel
+1. Import repo on vercel.com
+2. Set `VITE_API_URL` environment variable to your AWS API URL
+3. Deploy
+
+### Backend → AWS
+```bash
+cd server
+sam build
+sam deploy --guided
+# Stack: freshcart-backend
+# Region: ap-south-1
+# GroqApiKey: your_key
+```
+
+---
+
+## Scalability
+
+| Current (Prototype) | Production |
+|-------|-----------|
+| JSON file DB | DynamoDB (infinite scale) |
+| Single Lambda | Auto-scaling Lambda fleet |
+| Static products | Real product catalog API |
+| Browser speech | Amazon Transcribe |
+| localStorage cart | Redis (cross-device sync) |
+| Alert OTP | SMS via MSG91/Twilio |
+
+The architecture supports millions of users with zero code changes — just swap the data layer (already abstracted in `db-dynamo.js`).
+
+---
+
+## Routes
+
+| Path | Description |
+|------|-------------|
+| `/` | Homepage — products, deals, friend favorites |
+| `/product/:id` | Product detail with reviews |
+| `/cart` | Cart with split, discount progress |
+| `/checkout` | Address + payment + order |
+| `/orders` | Order history with price breakdown |
+| `/friends` | Add/manage friends |
+| `/preferences` | Allergy & dietary settings |
+| `/all-categories` | Electronics store |
+| `/all-categories/:id` | Electronics product + checkout |
+| `/elder` | Elder voice ordering mode |
+
+---
+
+## Team
+
+Built by Daras Kaur for Amazon ML Summer School Hackathon 2026.
