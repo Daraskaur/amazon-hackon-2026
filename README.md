@@ -213,6 +213,3 @@ The architecture supports millions of users with zero code changes — just swap
 
 ---
 
-## Team
-
-Built by Daras Kaur for Amazon ML Summer School Hackathon 2026.
