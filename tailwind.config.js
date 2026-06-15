@@ -9,6 +9,15 @@ export default {
         'amazon-orange': '#FF9900',
         'amazon-orange-hover': '#E68A00',
         'amazon-yellow': '#FFA41C',
+        'amazon-blue': '#007185',
+        'amazon-teal': '#007185',
+      },
+      fontFamily: {
+        amazon: ['Amazon Ember', 'Helvetica Neue', 'Arial', 'sans-serif'],
+      },
+      boxShadow: {
+        'card': '0 2px 5px 0 rgba(213,217,217,.5)',
+        'card-hover': '0 4px 12px rgba(0,0,0,.12)',
       },
       keyframes: {
         'bounce-in': {
